@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { Client, IMessage, StompSubscription } from '@stomp/stompjs';
-import SockJS from 'sockjs-client';
 
 interface UseStompSubscriptionOptions {
   topic: string;
@@ -8,11 +7,7 @@ interface UseStompSubscriptionOptions {
   debug?: boolean;
 }
 
-const WS_URL =
-  import.meta.env.VITE_WS_URL ||
-  (window.location.protocol === 'https:'
-    ? 'https://'
-    : 'http://') + window.location.host + '/api/ws';
+const WS_URL = import.meta.env.VITE_WEBSOCKET_URL || 'ws://localhost:8080/ws';
 
 export function useStompSubscription({ topic, onMessage, debug }: UseStompSubscriptionOptions) {
   const clientRef = useRef<Client | null>(null);
@@ -20,7 +15,7 @@ export function useStompSubscription({ topic, onMessage, debug }: UseStompSubscr
 
   useEffect(() => {
     const client = new Client({
-      webSocketFactory: () => new SockJS(WS_URL),
+      brokerURL: WS_URL,
       reconnectDelay: 5000,
       ...(debug ? { debug: (str) => console.log('[STOMP]', str) } : {}),
       onConnect: () => {

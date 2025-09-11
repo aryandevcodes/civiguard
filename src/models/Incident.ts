@@ -4,6 +4,7 @@ export type IncidentPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 export interface Coordinates {
   lat: number;
   lng: number;
+  accuracy?: number; // GPS accuracy in meters
 }
 
 export interface IncidentLocation {

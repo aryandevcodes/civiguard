@@ -30,10 +30,17 @@ const App = () => {
     if (!script) {
       script = document.createElement('script');
       script.id = scriptId;
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places,marker`;
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places,marker,geocoding&v=weekly`;
       script.async = true;
       script.defer = true;
-      script.onload = () => console.log('Google Maps script loaded successfully');
+      script.onload = () => {
+        console.log('Google Maps script loaded successfully');
+        console.log('Available libraries:', {
+          maps: !!window.google?.maps,
+          places: !!window.google?.maps?.places,
+          marker: !!window.google?.maps?.marker,
+        });
+      };
       script.onerror = () => console.error('Failed to load Google Maps script');
       document.head.appendChild(script);
     }

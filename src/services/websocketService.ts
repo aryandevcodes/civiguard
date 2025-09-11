@@ -49,8 +49,11 @@ class WebSocketService {
     if (this.isConnected) return;
 
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const host = window.location.host;
-    const wsUrl = `${protocol}//${host}/ws`;
+    // Use backend port 8080 instead of frontend port
+    const backendHost = import.meta.env.VITE_API_BASE_URL 
+      ? import.meta.env.VITE_API_BASE_URL.replace('http://', '').replace('https://', '')
+      : 'localhost:8080';
+    const wsUrl = `${protocol}//${backendHost}/ws`;
     
     try {
       this.socket = new WebSocket(wsUrl);

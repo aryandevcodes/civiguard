@@ -17,32 +17,62 @@ const CitizenDashboard = () => {
   
   // Fetch incidents for crime rate calculation
   const [incidents, setIncidents] = React.useState<any[]>([]);
-const [alerts, setAlerts] = React.useState<any[]>([]);
+  const [alerts, setAlerts] = React.useState<any[]>([]);
 
-const { data: incidentsData, isLoading: isIncidentsLoading } = useQuery({
+  console.log('[CitizenDashboard] Current incidents state:', incidents);
+  console.log('[CitizenDashboard] Current alerts state:', alerts);
+
+const { data: incidentsData, isLoading: isIncidentsLoading, error: incidentsError } = useQuery({
   queryKey: ['incidents', 'citizen', 'summary'],
   queryFn: async () => {
     const response = await incidentsService.getAll();
-    return response.data.map((incident: any) => mapIncidentFromBackend(incident));
+    console.log('[CitizenDashboard] Incidents response:', response);
+    // Extract content array from pagination response
+    const arr = response.data?.data?.content || response.data?.content || response.data || [];
+    console.log('[CitizenDashboard] Extracted incidents array:', arr);
+    
+    // Ensure arr is actually an array
+    if (!Array.isArray(arr)) {
+      console.error('[CitizenDashboard] Expected array but got:', typeof arr, arr);
+      return [];
+    }
+    
+    return arr.map((incident: any) => mapIncidentFromBackend(incident));
   }
 });
 
-const { data: alertsData, isLoading: isAlertsLoading } = useQuery({
+const { data: alertsData, isLoading: isAlertsLoading, error: alertsError } = useQuery({
   queryKey: ['alerts', 'citizen', 'active'],
   queryFn: async () => {
     const response = await alertsService.getAllActive();
+    console.log('[CitizenDashboard] Alerts response:', response);
     // Support both paginated and direct array responses
     const arr = response.data?.content || response.data?.data?.content || response.data?.data || response.data || [];
+    console.log('[CitizenDashboard] Extracted alerts array:', arr);
+    
+    // Ensure arr is actually an array
+    if (!Array.isArray(arr)) {
+      console.error('[CitizenDashboard] Expected array but got:', typeof arr, arr);
+      return [];
+    }
+    
     return arr.map((alert: any) => mapAlertFromBackend(alert));
   }
 });
 
 // Sync REST data to local state for real-time updates
 React.useEffect(() => {
-  if (incidentsData) setIncidents(incidentsData);
+  if (incidentsData) {
+    console.log('[CitizenDashboard] Setting incidents from query data:', incidentsData);
+    setIncidents(incidentsData);
+  }
 }, [incidentsData]);
+
 React.useEffect(() => {
-  if (alertsData) setAlerts(alertsData);
+  if (alertsData) {
+    console.log('[CitizenDashboard] Setting alerts from query data:', alertsData);
+    setAlerts(alertsData);
+  }
 }, [alertsData]);
 
 // Real-time incident updates
@@ -112,35 +142,54 @@ return (
         <CardDescription>All incidents you have reported, with live updates</CardDescription>
       </CardHeader>
       <CardContent>
-        {isLoading ? (
+        {isIncidentsLoading ? (
           <div className="flex justify-center items-center py-8">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          </div>
+        ) : incidentsError ? (
+          <div className="text-center text-destructive py-8">
+            Failed to load incidents: {incidentsError instanceof Error ? incidentsError.message : 'Unknown error'}
           </div>
         ) : incidents.length === 0 ? (
           <div className="text-center text-muted-foreground py-8">No incidents reported yet.</div>
         ) : (
-          <ul className="divide-y divide-muted">
-            {incidents.map((incident: any) => (
-              <li key={incident.id} className="py-4">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                  <div>
-                    <div className="font-semibold text-lg">{incident.title}</div>
-                    <div className="text-sm text-muted-foreground">{incident.description}</div>
-                    <div className="text-xs text-muted-foreground mt-1">
-                      <span>Status: {incident.status}</span> | <span>Type: {incident.incidentType}</span> | <span>Date: {incident.reportDate ? new Date(incident.reportDate).toLocaleString() : 'N/A'}</span>
+          <div className="max-h-96 overflow-y-auto">
+            <ul className="divide-y divide-muted">
+              {incidents.map((incident: any) => (
+                <li key={incident.id} className="py-4">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                    <div className="flex-1">
+                      <div className="font-semibold text-lg">{incident.title}</div>
+                      <div className="text-sm text-muted-foreground">{incident.description}</div>
+                      <div className="text-xs text-muted-foreground mt-1">
+                        <span>Status: {incident.status || 'N/A'}</span> | <span>Type: {incident.incidentType || 'N/A'}</span> | <span>Date: {incident.reportDate ? new Date(incident.reportDate).toLocaleString() : 'N/A'}</span>
+                      </div>
                     </div>
+                    <div className="flex flex-col gap-2 min-w-[120px]">
+                      <div className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium text-center">
+                        {incident.incidentType || 'Incident'}
+                      </div>
+                      <div className={`px-3 py-1 rounded-full text-xs font-medium text-center ${
+                        incident.status === 'resolved' ? 'bg-green-100 text-green-800' :
+                        incident.status === 'reported' ? 'bg-yellow-100 text-yellow-800' :
+                        incident.status === 'investigating' ? 'bg-orange-100 text-orange-800' :
+                        'bg-gray-100 text-gray-800'
+                      }`}>
+                        {incident.status || 'Pending'}
+                      </div>
+                    </div>
+                    {incident.images && incident.images.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-2 md:mt-0">
+                        {incident.images.map((img: string, idx: number) => (
+                          <img key={idx} src={img} alt="Incident" className="w-16 h-16 object-cover rounded-md border" />
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  {incident.images && incident.images.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-2 md:mt-0">
-                      {incident.images.map((img: string, idx: number) => (
-                        <img key={idx} src={img} alt="Incident" className="w-16 h-16 object-cover rounded-md border" />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </CardContent>
     </Card>
@@ -152,28 +201,34 @@ return (
         <CardDescription>Stay informed about alerts in your area</CardDescription>
       </CardHeader>
       <CardContent>
-        {isLoading ? (
+        {isAlertsLoading ? (
           <div className="flex justify-center items-center py-8">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          </div>
+        ) : alertsError ? (
+          <div className="text-center text-destructive py-8">
+            Failed to load alerts: {alertsError instanceof Error ? alertsError.message : 'Unknown error'}
           </div>
         ) : alerts.length === 0 ? (
           <div className="text-center text-muted-foreground py-8">No active alerts in your area.</div>
         ) : (
-          <ul className="divide-y divide-muted">
-            {alerts.map((alert: any) => (
-              <li key={alert.id} className="py-4">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                  <div>
-                    <div className="font-semibold text-lg">{alert.title}</div>
-                    <div className="text-sm text-muted-foreground">{alert.description}</div>
-                    <div className="text-xs text-muted-foreground mt-1">
-                      <span>Severity: {alert.severity || 'N/A'}</span> | <span>Date: {alert.createdAt ? new Date(alert.createdAt).toLocaleString() : 'N/A'}</span>
+          <div className="max-h-96 overflow-y-auto">
+            <ul className="divide-y divide-muted">
+              {alerts.map((alert: any) => (
+                <li key={alert.id} className="py-4">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                    <div>
+                      <div className="font-semibold text-lg">{alert.title}</div>
+                      <div className="text-sm text-muted-foreground">{alert.description}</div>
+                      <div className="text-xs text-muted-foreground mt-1">
+                        <span>Severity: {alert.severity || 'N/A'}</span> | <span>Date: {alert.createdAt ? new Date(alert.createdAt).toLocaleString() : 'N/A'}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </CardContent>
     </Card>

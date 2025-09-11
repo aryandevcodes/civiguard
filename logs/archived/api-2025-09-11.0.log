@@ -1,0 +1,1278 @@
+2025-09-11 22:04:24.661 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Arguments: [LoginRequest(email=citizen1@civiguard.com, password=citizen123)]
+2025-09-11 22:04:25.185 [http-nio-8080-exec-2] ERROR com.civiguard.aop.LoggingAspect:76 - 
+=== API Error ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Execution Time: 515 ms
+Status: ERROR
+Error: Bad credentials
+org.springframework.security.authentication.BadCredentialsException: Bad credentials
+	at org.springframework.security.authentication.dao.DaoAuthenticationProvider.additionalAuthenticationChecks(DaoAuthenticationProvider.java:93)
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider.authenticate(AbstractUserDetailsAuthenticationProvider.java:147)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at com.civiguard.service.AuthServiceImpl.authenticateUser(AuthServiceImpl.java:64)
+	at com.civiguard.controller.AuthController.login(AuthController.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:354)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.civiguard.aop.LoggingAspect.logControllerMethods(LoggingAspect.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:637)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:627)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:173)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at com.civiguard.controller.AuthController$$SpringCGLIB$$0.login(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:479)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:340)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:82)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:128)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at com.civiguard.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:323)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:224)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:109)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-11 22:04:32.055 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Arguments: [LoginRequest(email=citizen2@civiguard.com, password=citizen123)]
+2025-09-11 22:04:32.389 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Execution Time: 333 ms
+Status: SUCCESS
+2025-09-11 22:04:32.714 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:04:33.923 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 1208 ms
+Status: SUCCESS
+2025-09-11 22:04:34.068 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:04:34.537 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 468 ms
+Status: SUCCESS
+2025-09-11 22:04:34.585 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:04:34.672 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Execution Time: 86 ms
+Status: SUCCESS
+2025-09-11 22:04:35.068 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:04:35.409 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 340 ms
+Status: SUCCESS
+2025-09-11 22:04:35.606 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:04:35.873 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 265 ms
+Status: SUCCESS
+2025-09-11 22:04:38.798 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:04:39.188 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 388 ms
+Status: SUCCESS
+2025-09-11 22:05:19.365 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/reports?createdBy=53&page=0&size=10
+Controller: ReportController.getAllReports
+Arguments: [null, null, null, null, 53, null, null, Page request [number: 0, size 10, sort: createdAt: DESC]]
+2025-09-11 22:05:19.401 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/reports?createdBy=53&page=0&size=10
+Controller: ReportController.getAllReports
+Execution Time: 34 ms
+Status: SUCCESS
+2025-09-11 22:07:14.039 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/alerts?page=0&size=100&sort=createdAt,desc
+Controller: AlertController.getAllAlerts
+Arguments: [Page request [number: 0, size 100, sort: createdAt: DESC], com.civiguard.security.UserPrincipal@16fedbf1]
+2025-09-11 22:07:14.083 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/alerts?page=0&size=100&sort=createdAt,desc
+Controller: AlertController.getAllAlerts
+Execution Time: 42 ms
+Status: SUCCESS
+2025-09-11 22:07:40.113 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/users/me
+Controller: UserController.getCurrentUser
+Arguments: [com.civiguard.security.UserPrincipal@c6dde1]
+2025-09-11 22:07:40.128 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/users/me
+Controller: UserController.getCurrentUser
+Execution Time: 13 ms
+Status: SUCCESS
+2025-09-11 22:07:51.928 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/reports?createdBy=53&page=0&size=10
+Controller: ReportController.getAllReports
+Arguments: [null, null, null, null, 53, null, null, Page request [number: 0, size 10, sort: createdAt: DESC]]
+2025-09-11 22:07:51.953 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/reports?createdBy=53&page=0&size=10
+Controller: ReportController.getAllReports
+Execution Time: 23 ms
+Status: SUCCESS
+2025-09-11 22:10:46.839 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:10:46.843 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:10:46.863 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:10:46.969 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Execution Time: 129 ms
+Status: SUCCESS
+2025-09-11 22:10:47.336 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 472 ms
+Status: SUCCESS
+2025-09-11 22:10:47.386 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 542 ms
+Status: SUCCESS
+2025-09-11 22:10:48.571 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:10:48.595 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:10:48.772 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 200 ms
+Status: SUCCESS
+2025-09-11 22:10:48.859 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 263 ms
+Status: SUCCESS
+2025-09-11 22:12:05.554 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/reports?createdBy=53&page=0&size=10
+Controller: ReportController.getAllReports
+Arguments: [null, null, null, null, 53, null, null, Page request [number: 0, size 10, sort: createdAt: DESC]]
+2025-09-11 22:12:05.573 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/reports?createdBy=53&page=0&size=10
+Controller: ReportController.getAllReports
+Execution Time: 18 ms
+Status: SUCCESS
+2025-09-11 22:12:54.460 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:12:54.649 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 188 ms
+Status: SUCCESS
+2025-09-11 22:15:35.582 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Arguments: [LoginRequest(email=officer1@civiguard.com, password=officer123)]
+2025-09-11 22:15:35.756 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Execution Time: 173 ms
+Status: SUCCESS
+2025-09-11 22:20:02.070 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Arguments: []
+2025-09-11 22:20:02.080 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Execution Time: 9 ms
+Status: SUCCESS
+2025-09-11 22:20:13.585 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:20:13.593 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Arguments: []
+2025-09-11 22:20:13.595 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Arguments: []
+2025-09-11 22:20:13.615 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Execution Time: 19 ms
+Status: SUCCESS
+2025-09-11 22:20:13.639 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:20:13.653 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Execution Time: 58 ms
+Status: SUCCESS
+2025-09-11 22:20:13.668 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Execution Time: 77 ms
+Status: SUCCESS
+2025-09-11 22:20:13.971 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 330 ms
+Status: SUCCESS
+2025-09-11 22:20:19.503 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:20:19.506 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:20:19.509 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Arguments: []
+2025-09-11 22:20:19.521 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Execution Time: 11 ms
+Status: SUCCESS
+2025-09-11 22:20:19.531 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Execution Time: 26 ms
+Status: SUCCESS
+2025-09-11 22:20:19.561 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Arguments: []
+2025-09-11 22:20:19.593 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Execution Time: 31 ms
+Status: SUCCESS
+2025-09-11 22:20:19.706 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 199 ms
+Status: SUCCESS
+2025-09-11 22:24:04.757 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents/assigned-to/2?page=0&size=10
+Controller: IncidentController.getIncidentsByAssignedOfficer
+Arguments: [2, Page request [number: 0, size 10, sort: UNSORTED]]
+2025-09-11 22:24:04.855 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents/assigned-to/2?page=0&size=10
+Controller: IncidentController.getIncidentsByAssignedOfficer
+Execution Time: 97 ms
+Status: SUCCESS
+2025-09-11 22:26:05.116 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:26:05.139 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Arguments: []
+2025-09-11 22:26:05.154 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:26:05.175 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Execution Time: 22 ms
+Status: SUCCESS
+2025-09-11 22:26:05.239 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Execution Time: 122 ms
+Status: SUCCESS
+2025-09-11 22:26:05.274 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Arguments: []
+2025-09-11 22:26:05.327 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Execution Time: 47 ms
+Status: SUCCESS
+2025-09-11 22:26:05.505 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 348 ms
+Status: SUCCESS
+2025-09-11 22:26:13.126 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Arguments: [2025-09-06T18:30, 2025-09-12T18:30]
+2025-09-11 22:26:13.144 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Execution Time: 16 ms
+Status: SUCCESS
+2025-09-11 22:27:04.597 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/reports?
+Controller: ReportController.getAllReports
+Arguments: [null, null, null, null, null, null, null, Page request [number: 0, size 10, sort: createdAt: DESC]]
+2025-09-11 22:27:04.615 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/reports?
+Controller: ReportController.getAllReports
+Execution Time: 17 ms
+Status: SUCCESS
+2025-09-11 22:39:50.512 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents?assignedTo=2
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:39:50.521 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/officers/2
+Controller: OfficerController.getOfficerById
+Arguments: [2]
+2025-09-11 22:39:50.774 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/officers/2
+Controller: OfficerController.getOfficerById
+Execution Time: 226 ms
+Status: SUCCESS
+2025-09-11 22:39:51.278 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents?assignedTo=2
+Controller: IncidentController.getAllIncidents
+Execution Time: 735 ms
+Status: SUCCESS
+2025-09-11 22:39:52.332 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents?assignedTo=2
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:39:52.482 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents?assignedTo=2
+Controller: IncidentController.getAllIncidents
+Execution Time: 149 ms
+Status: SUCCESS
+2025-09-11 22:39:56.586 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:39:56.631 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Arguments: []
+2025-09-11 22:39:56.631 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:39:56.633 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Arguments: []
+2025-09-11 22:39:56.658 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Execution Time: 21 ms
+Status: SUCCESS
+2025-09-11 22:39:56.701 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Execution Time: 113 ms
+Status: SUCCESS
+2025-09-11 22:39:56.757 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Execution Time: 122 ms
+Status: SUCCESS
+2025-09-11 22:39:56.890 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 253 ms
+Status: SUCCESS
+2025-09-11 22:40:09.560 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents/assigned-to/2?page=0&size=10
+Controller: IncidentController.getIncidentsByAssignedOfficer
+Arguments: [2, Page request [number: 0, size 10, sort: UNSORTED]]
+2025-09-11 22:40:09.677 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents/assigned-to/2?page=0&size=10
+Controller: IncidentController.getIncidentsByAssignedOfficer
+Execution Time: 113 ms
+Status: SUCCESS
+2025-09-11 22:40:18.319 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:40:18.344 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/officers
+Controller: OfficerController.getAllOfficers
+Execution Time: 24 ms
+Status: SUCCESS
+2025-09-11 22:40:18.353 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Arguments: []
+2025-09-11 22:40:18.358 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:40:18.412 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-routes
+Controller: PatrolRouteController.getAllPatrolRoutes
+Execution Time: 57 ms
+Status: SUCCESS
+2025-09-11 22:40:18.417 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Arguments: []
+2025-09-11 22:40:18.441 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/patrol-vehicles
+Controller: PatrolVehicleController.getAllPatrolVehicles
+Execution Time: 23 ms
+Status: SUCCESS
+2025-09-11 22:40:18.893 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 535 ms
+Status: SUCCESS
+2025-09-11 22:40:50.797 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Arguments: [2025-09-06T18:30, 2025-09-12T18:30]
+2025-09-11 22:40:50.810 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Execution Time: 11 ms
+Status: SUCCESS
+2025-09-11 22:40:52.257 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/reports?
+Controller: ReportController.getAllReports
+Arguments: [null, null, null, null, null, null, null, Page request [number: 0, size 10, sort: createdAt: DESC]]
+2025-09-11 22:40:52.299 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/reports?
+Controller: ReportController.getAllReports
+Execution Time: 41 ms
+Status: SUCCESS
+2025-09-11 22:40:53.139 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Arguments: [2025-09-06T18:30, 2025-09-12T18:30]
+2025-09-11 22:40:53.147 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Execution Time: 7 ms
+Status: SUCCESS
+2025-09-11 22:41:05.445 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Arguments: [2025-09-06T18:30, 2025-09-12T18:30]
+2025-09-11 22:41:05.458 [http-nio-8080-exec-8] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/shifts/date-range?start=2025-09-06T18%3A30%3A00.000Z&end=2025-09-12T18%3A30%3A00.000Z
+Controller: ShiftController.getShiftsBetweenDates
+Execution Time: 11 ms
+Status: SUCCESS
+2025-09-11 22:41:46.306 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Arguments: [LoginRequest(email=citizen1@civiguard.com, password=citizen123)]
+2025-09-11 22:41:46.466 [http-nio-8080-exec-1] ERROR com.civiguard.aop.LoggingAspect:76 - 
+=== API Error ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Execution Time: 159 ms
+Status: ERROR
+Error: Bad credentials
+org.springframework.security.authentication.BadCredentialsException: Bad credentials
+	at org.springframework.security.authentication.dao.DaoAuthenticationProvider.additionalAuthenticationChecks(DaoAuthenticationProvider.java:93)
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider.authenticate(AbstractUserDetailsAuthenticationProvider.java:147)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at com.civiguard.service.AuthServiceImpl.authenticateUser(AuthServiceImpl.java:64)
+	at com.civiguard.controller.AuthController.login(AuthController.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:354)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.civiguard.aop.LoggingAspect.logControllerMethods(LoggingAspect.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:637)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:627)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:173)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at com.civiguard.controller.AuthController$$SpringCGLIB$$0.login(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:479)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:340)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:82)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:128)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at com.civiguard.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:323)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:224)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:109)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-11 22:41:49.759 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Arguments: [LoginRequest(email=citizen2@civiguard.com, password=citizen123)]
+2025-09-11 22:41:49.935 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Execution Time: 175 ms
+Status: SUCCESS
+2025-09-11 22:41:50.137 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:41:50.380 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 242 ms
+Status: SUCCESS
+2025-09-11 22:41:50.407 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:41:50.627 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 219 ms
+Status: SUCCESS
+2025-09-11 22:41:50.668 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:41:50.700 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Execution Time: 30 ms
+Status: SUCCESS
+2025-09-11 22:41:51.821 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:41:51.975 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 153 ms
+Status: SUCCESS
+2025-09-11 22:41:52.003 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:41:52.163 [http-nio-8080-exec-9] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 158 ms
+Status: SUCCESS
+2025-09-11 22:43:19.915 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:43:20.119 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 22:43:20.127 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 211 ms
+Status: SUCCESS
+2025-09-11 22:43:20.349 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 228 ms
+Status: SUCCESS
+2025-09-11 23:49:51.288 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Arguments: [LoginRequest(email=citizen1@civiguard.com, password=citizen123)]
+2025-09-11 23:49:51.900 [http-nio-8080-exec-4] ERROR com.civiguard.aop.LoggingAspect:76 - 
+=== API Error ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Execution Time: 593 ms
+Status: ERROR
+Error: Bad credentials
+org.springframework.security.authentication.BadCredentialsException: Bad credentials
+	at org.springframework.security.authentication.dao.DaoAuthenticationProvider.additionalAuthenticationChecks(DaoAuthenticationProvider.java:93)
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider.authenticate(AbstractUserDetailsAuthenticationProvider.java:147)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at com.civiguard.service.AuthServiceImpl.authenticateUser(AuthServiceImpl.java:64)
+	at com.civiguard.controller.AuthController.login(AuthController.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:354)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.civiguard.aop.LoggingAspect.logControllerMethods(LoggingAspect.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:637)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:627)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:173)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at com.civiguard.controller.AuthController$$SpringCGLIB$$0.login(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:479)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:340)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:82)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:128)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at com.civiguard.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:323)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:224)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:109)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-11 23:49:57.846 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Arguments: [LoginRequest(email=citizen2@civiguard.com, password=citizen123)]
+2025-09-11 23:49:58.090 [http-nio-8080-exec-6] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: POST /api/auth/login
+Controller: AuthController.login
+Execution Time: 243 ms
+Status: SUCCESS
+2025-09-11 23:49:58.421 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Arguments: [Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:49:58.453 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:49:58.457 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:49:58.963 [http-nio-8080-exec-2] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/alerts/public
+Controller: AlertController.getPublicAlerts
+Execution Time: 538 ms
+Status: SUCCESS
+2025-09-11 23:49:59.609 [http-nio-8080-exec-7] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 1152 ms
+Status: SUCCESS
+2025-09-11 23:49:59.623 [http-nio-8080-exec-10] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 1169 ms
+Status: SUCCESS
+2025-09-11 23:50:01.541 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:50:01.551 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:50:02.055 [http-nio-8080-exec-5] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 503 ms
+Status: SUCCESS
+2025-09-11 23:50:02.095 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 553 ms
+Status: SUCCESS
+2025-09-11 23:50:43.793 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:50:44.158 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 362 ms
+Status: SUCCESS
+2025-09-11 23:51:03.323 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:51:03.671 [http-nio-8080-exec-4] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 345 ms
+Status: SUCCESS
+2025-09-11 23:53:02.545 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:53:02.543 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:38 - 
+=== API Request ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Arguments: [null, null, null, null, null, null, Page request [number: 0, size 20, sort: UNSORTED]]
+2025-09-11 23:53:03.041 [http-nio-8080-exec-1] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 492 ms
+Status: SUCCESS
+2025-09-11 23:53:03.060 [http-nio-8080-exec-3] INFO  com.civiguard.aop.LoggingAspect:58 - 
+=== API Response ===
+Method: GET /api/incidents
+Controller: IncidentController.getAllIncidents
+Execution Time: 511 ms
+Status: SUCCESS
