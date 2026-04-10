@@ -60,34 +60,8 @@ Empowering communities through technology-driven public safety solutions, ensuri
 
 </div>
 
----
-
-## ✨ Key Features
-
 <div align="center">
-
-```ascii
-    🛡️ CIVIGUARD ECOSYSTEM 🛡️
-    
-    ┌─────────────────────────────────────────────┐
-    │                 🌐 WEB PORTAL               │
-    │  ┌─────────┐  ┌─────────┐  ┌─────────┐    │
-    │  │ 👥 CITIZEN│  │ 👮 OFFICER│  │ 🛡️ ADMIN │    │
-    │  └─────────┘  └─────────┘  └─────────┘    │
-    └─────────────────────────────────────────────┘
-                          │
-                          ▼
-    ┌─────────────────────────────────────────────┐
-    │           🔗 API GATEWAY                    │
-    └─────────────────────────────────────────────┘
-                          │
-              ┌───────────┼───────────┐
-              ▼           ▼           ▼
-    ┌───────────────┐ ┌─────────┐ ┌─────────┐
-    │ 🚨 INCIDENTS  │ │ 📍 MAPS │ │ 📢 ALERTS│
-    └───────────────┘ └─────────┘ └─────────┘
-```
-
+<img width="1024" height="1156" alt="civi-eco" src="https://github.com/user-attachments/assets/5faac309-e2f0-4819-828d-c1ee56bc5a52" />
 </div>
 
 ### 👥 Multi-Role System
