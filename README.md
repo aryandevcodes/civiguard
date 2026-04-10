@@ -1,10 +1,9 @@
-# 🛡️ CiviGuard V1.2 - Public Safety Management Platform
+# 🛡️ CiviGuard  - Public Safety Management Platform
 
 <div align="center">
 
-![CiviGuard Hero Banner](https://via.placeholder.com/800x200/1e40af/ffffff?text=🛡️+CiviGuard+V1.2+-+Securing+Communities+🌟)
+<img width="1536" height="1024" alt="temp-civi" src="https://github.com/user-attachments/assets/9a49d884-3d95-423c-836f-f192ebe0c0a3" />
 
-![CiviGuard Logo](https://img.shields.io/badge/CiviGuard-V1.2-blue?style=for-the-badge&logo=shield&logoColor=white)
 [![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.0-6DB33F?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
