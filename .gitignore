@@ -23,3 +23,12 @@
 /db_export_system_status.txt
 /db_export_users.txt
 /db_export_weather_data.txt
+
+# Dependencies, build output, logs
+node_modules/
+dist/
+target/
+logs/
+*.log
+.env.*
+!.env.example

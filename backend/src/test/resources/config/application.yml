@@ -1,0 +1,2 @@
+# Test-only value, never used outside tests
+JWT_SECRET: test-only-signing-key-not-for-real-use-0123456789abcdefghijklmnopqrstuvwxyz
