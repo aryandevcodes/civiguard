@@ -66,7 +66,7 @@ spring:
 # Custom application properties
 app:
   jwt:
-    secret: UkXp2s5v8y/B?E(H+MbQeThVmYq3t6w9z$C&F)J@NcRfUjWnZr4u7x!A%D*G-KaP
+    secret: ${JWT_SECRET}
     expiration: 86400000 # 24 hours
     refresh.expiration: 604800000 # 7 days
   cors:
